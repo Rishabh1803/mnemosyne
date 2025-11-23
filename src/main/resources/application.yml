@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mnemosyne
+    username: postgres
+    password: password
+  application:
+    name: mnemosyne
+  ai:
+    ollama:
+      chat:
+        options:
+          model: llama3.2
+    # 1. Vector Store Settings
+    vectorstore:
+      pgvector:
+        # This tells Spring AI to create the table/schema automatically if missing
+        initialize-schema: true
+        # Matches the output of mxbai-embed-large (important!)
+        dimensions: 1024
+    # 2. Chat Memory Settings 🧠
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
